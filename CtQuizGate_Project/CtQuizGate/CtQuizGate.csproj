@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+
+    <!-- Output layout -->
+    <AssemblyName>CtQuizGate</AssemblyName>
+    <RootNamespace>CtQuizGate</RootNamespace>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+
+  <!-- CounterStrikeSharp is typically referenced via the server's assemblies.
+       Put CounterStrikeSharp API DLLs into ./lib (next to this csproj) -->
+  <ItemGroup>
+    <Reference Include="CounterStrikeSharp.API">
+      <HintPath>lib/CounterStrikeSharp.API.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="CounterStrikeSharp.API.Core">
+      <HintPath>lib/CounterStrikeSharp.API.Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.0" />
+  </ItemGroup>
+
+</Project>
